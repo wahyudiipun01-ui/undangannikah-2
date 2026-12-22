@@ -1,0 +1,1606 @@
+/* ==========================================================================
+   Traditional Javanese Royal (Adat Jawa Klasik) Digital Wedding Invitation
+   Luxury 9:16 Mobile-First Stylesheet — 60fps GPU-composited Motion
+   ========================================================================== */
+
+:root {
+  --parchment-light: #E8DEC8;
+  --parchment-dark: #DFD0B5;
+  --parchment-card: #F3EAD7;
+  --maroon-primary: #7A121C;
+  --maroon-deep: #590A12;
+  --maroon-muted: #8C2B35;
+  --gold-antique: #B8964C;
+  --gold-bright: #D6B872;
+  --gold-soft: rgba(184, 150, 76, 0.42);
+  --teak-brown: #5C3327;
+  --ivory-white: #F9F6EE;
+  --blush-pink: #E89BAE;
+  --sage-green: #6B7E5C;
+  --sepia-ink: #3E2723;
+  --sepia-muted: #654840;
+  --hadir-bg: #E7F3E8;
+  --hadir-ink: #225429;
+  --tidak-bg: #FBE9EB;
+  --tidak-ink: #8E1B24;
+
+  --font-script: "Great Vibes", "Brush Script MT", cursive;
+  --font-display: "Cinzel", "Cormorant Garamond", Georgia, serif;
+  --font-body: "Lora", "Playfair Display", Georgia, serif;
+
+  --canvas-max-w: 430px;
+  --ease-royal: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-door: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--sepia-ink);
+  background-color: #2c070b;
+  background-image:
+    radial-gradient(circle at 25% 18%, rgba(184, 150, 76, 0.16) 0%, transparent 45%),
+    radial-gradient(circle at 75% 82%, rgba(122, 18, 28, 0.55) 0%, transparent 55%);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+body.is-locked {
+  overflow: hidden;
+  height: 100vh;
+  height: 100dvh;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+textarea,
+select,
+a {
+  font: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   Mobile-First 9:16 Royal Parchment Canvas
+   ========================================================================== */
+
+.app-shell {
+  position: relative;
+  width: 100%;
+  max-width: var(--canvas-max-w);
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0 auto;
+  background: linear-gradient(180deg, var(--parchment-light) 0%, var(--parchment-dark) 50%, var(--parchment-light) 100%);
+  box-shadow: 0 24px 64px rgba(18, 3, 5, 0.55);
+  overflow-x: clip;
+}
+
+/* Subtle Aged Paper Grain + Batik Kawung Watermark Overlay */
+.batik-watermark {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: var(--canvas-max-w);
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.08;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%235C3327' stroke-width='1.1'%3E%3Cellipse cx='32' cy='16' rx='8' ry='14'/%3E%3Cellipse cx='32' cy='48' rx='8' ry='14'/%3E%3Cellipse cx='16' cy='32' rx='14' ry='8'/%3E%3Cellipse cx='48' cy='32' rx='14' ry='8'/%3E%3Cellipse cx='16' cy='16' rx='9' ry='9' transform='rotate(45 16 16)'/%3E%3Cellipse cx='48' cy='16' rx='9' ry='9' transform='rotate(-45 48 16)'/%3E%3Cellipse cx='16' cy='48' rx='9' ry='9' transform='rotate(-45 16 48)'/%3E%3Cellipse cx='48' cy='48' rx='9' ry='9' transform='rotate(45 48 48)'/%3E%3Ccircle cx='32' cy='32' r='3.5' fill='%23B8964C'/%3E%3Ccircle cx='0' cy='0' r='3' fill='%23B8964C'/%3E%3Ccircle cx='64' cy='0' r='3' fill='%23B8964C'/%3E%3Ccircle cx='0' cy='64' r='3' fill='%23B8964C'/%3E%3Ccircle cx='64' cy='64' r='3' fill='%23B8964C'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 64px 64px;
+}
+
+@media (max-width: 480px) {
+  body {
+    background: var(--parchment-dark);
+  }
+  .app-shell,
+  .batik-watermark {
+    max-width: 100%;
+    box-shadow: none;
+  }
+}
+
+/* ==========================================================================
+   Typography
+   ========================================================================== */
+
+.font-script {
+  font-family: var(--font-script);
+  font-weight: 400;
+  color: var(--maroon-muted);
+  margin: 0;
+}
+
+.font-royal-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--maroon-primary);
+  margin: 0;
+}
+
+.font-royal-sub {
+  font-family: var(--font-display);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--teak-brown);
+  margin: 0;
+}
+
+.font-sepia {
+  font-family: var(--font-body);
+  color: var(--sepia-ink);
+  margin: 0;
+}
+
+/* ==========================================================================
+   1. Opening Cover Screen (Full-Screen Split-Door Splash)
+   ========================================================================== */
+
+.cover-splash {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: var(--canvas-max-w);
+  height: 100vh;
+  height: 100dvh;
+  z-index: 50;
+  overflow: hidden;
+  pointer-events: auto;
+}
+
+.cover-splash.is-done {
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.cover-door {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--parchment-light) 0%, var(--parchment-dark) 52%, var(--parchment-light) 100%);
+  transition: transform 1.2s var(--ease-door);
+  will-change: transform;
+}
+
+.cover-door::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.095;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%235C3327' stroke-width='1.1'%3E%3Cellipse cx='32' cy='16' rx='8' ry='14'/%3E%3Cellipse cx='32' cy='48' rx='8' ry='14'/%3E%3Cellipse cx='16' cy='32' rx='14' ry='8'/%3E%3Cellipse cx='48' cy='32' rx='14' ry='8'/%3E%3Ccircle cx='32' cy='32' r='3.2' fill='%23B8964C'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 64px 64px;
+  pointer-events: none;
+}
+
+.cover-door--left {
+  left: 0;
+  border-right: 1px solid rgba(184, 150, 76, 0.7);
+  box-shadow: inset -10px 0 24px rgba(92, 51, 39, 0.14);
+}
+
+.cover-door--right {
+  right: 0;
+  border-left: 1px solid rgba(184, 150, 76, 0.7);
+  box-shadow: inset 10px 0 24px rgba(92, 51, 39, 0.14);
+}
+
+.cover-splash.is-opening .cover-door--left {
+  transform: translateX(-104%);
+}
+
+.cover-splash.is-opening .cover-door--right {
+  transform: translateX(104%);
+}
+
+/* Inner gold door frame lines */
+.door-gold-frame {
+  position: absolute;
+  top: 14px;
+  bottom: 14px;
+  border-top: 1.5px solid var(--gold-antique);
+  border-bottom: 1.5px solid var(--gold-antique);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.cover-door--left .door-gold-frame {
+  left: 14px;
+  right: 4px;
+  border-left: 1.5px solid var(--gold-antique);
+}
+
+.cover-door--right .door-gold-frame {
+  right: 14px;
+  left: 4px;
+  border-right: 1.5px solid var(--gold-antique);
+}
+
+/* Gunungan Wayang split seamlessly down the center */
+.gunungan-half-wrap {
+  position: absolute;
+  top: 44%;
+  transform: translateY(-50%);
+  width: 200%;
+  height: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.cover-door--left .gunungan-half-wrap {
+  left: 0;
+}
+
+.cover-door--right .gunungan-half-wrap {
+  left: -100%;
+}
+
+.gunungan-img {
+  width: min(74%, 310px);
+  max-height: 54dvh;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 22px rgba(62, 39, 35, 0.24));
+}
+
+/* Cover corner botanical clusters */
+.cover-floral {
+  position: absolute;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.cover-floral--tl {
+  top: -8px;
+  left: -8px;
+  width: 175px;
+  height: 215px;
+  transform-origin: top left;
+  animation: swayGentle 6.4s ease-in-out infinite;
+}
+
+.cover-floral--tr {
+  top: -8px;
+  right: -8px;
+  width: 175px;
+  height: 215px;
+  transform-origin: top right;
+  animation: swayGentleAlt 6.8s ease-in-out infinite;
+}
+
+.cover-floral--bl {
+  bottom: -10px;
+  left: -10px;
+  width: 170px;
+  height: 155px;
+  transform-origin: bottom left;
+  animation: swayBottom 7s ease-in-out infinite;
+}
+
+.cover-floral--br {
+  bottom: -10px;
+  right: -10px;
+  width: 170px;
+  height: 155px;
+  transform-origin: bottom right;
+  animation: swayBottomAlt 7.2s ease-in-out infinite;
+}
+
+/* Cover UI Overlay (Kepada Yth + Buka Undangan) */
+.cover-ui {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28px 24px calc(30px + env(safe-area-inset-bottom, 0px));
+  pointer-events: none;
+  transition: opacity 320ms ease, transform 420ms ease;
+}
+
+.cover-splash.is-opening .cover-ui {
+  opacity: 0;
+  transform: scale(0.96);
+}
+
+.cover-top-tag {
+  text-align: center;
+  padding: 6px 16px;
+  border-radius: 9999px;
+  background: rgba(249, 246, 238, 0.86);
+  border: 1px solid var(--gold-antique);
+  box-shadow: 0 4px 14px rgba(62, 39, 35, 0.12);
+}
+
+.cover-top-tag__script {
+  font-size: 22px;
+  line-height: 26px;
+}
+
+.cover-bottom-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 290px;
+  pointer-events: auto;
+}
+
+.guest-badge {
+  width: 100%;
+  padding: 10px 18px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(249, 246, 238, 0.96), rgba(232, 222, 200, 0.95));
+  border: 1.5px solid var(--gold-antique);
+  box-shadow:
+    inset 0 0 0 3px rgba(184, 150, 76, 0.25),
+    0 10px 24px rgba(62, 39, 35, 0.18);
+  text-align: center;
+}
+
+.guest-badge__label {
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sepia-muted);
+}
+
+.guest-badge__name {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--maroon-primary);
+  margin-top: 2px;
+  word-break: break-word;
+}
+
+/* Royal Buttons */
+.btn-royal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 26px;
+  min-height: 44px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, var(--maroon-primary) 0%, var(--maroon-deep) 100%);
+  color: var(--ivory-white);
+  border: 1.5px solid var(--gold-antique);
+  box-shadow:
+    0 0 0 2px rgba(184, 150, 76, 0.24),
+    0 8px 20px rgba(89, 10, 18, 0.32);
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 180ms ease, box-shadow 220ms ease, filter 200ms ease;
+}
+
+.btn-royal:hover {
+  box-shadow:
+    0 0 18px rgba(184, 150, 76, 0.55),
+    0 8px 22px rgba(89, 10, 18, 0.36);
+  filter: brightness(1.06);
+}
+
+.btn-royal:active {
+  transform: scale(0.96);
+}
+
+.btn-royal--gold {
+  background: linear-gradient(135deg, #CFAF69 0%, var(--gold-antique) 55%, #9B7B38 100%);
+  color: #2E130F;
+  border-color: #F4E3BA;
+  box-shadow: 0 8px 20px rgba(92, 51, 39, 0.24);
+}
+
+.btn-royal--gold:hover {
+  box-shadow: 0 0 18px rgba(214, 184, 114, 0.65), 0 8px 22px rgba(92, 51, 39, 0.3);
+}
+
+.btn-royal--sm {
+  min-height: 36px;
+  padding: 8px 18px;
+  font-size: 11px;
+}
+
+.btn-royal--full {
+  width: 100%;
+}
+
+.btn-royal.is-copied {
+  background: linear-gradient(135deg, #255E2B 0%, #1B4620 100%);
+  color: #FFFFFF;
+  border-color: #9ED6A3;
+}
+
+.icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  display: block;
+}
+
+.icon--sm {
+  width: 14px;
+  height: 14px;
+}
+
+@media (max-height: 690px) {
+  .gunungan-img {
+    max-height: 48dvh;
+  }
+  .cover-ui {
+    padding: 18px 20px 22px;
+  }
+}
+
+/* ==========================================================================
+   2. Hero Section (Animated Main Landing)
+   ========================================================================== */
+
+.hero-section {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 0 18px 82px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+  z-index: 2;
+}
+
+/* Top Crimson Velvet Canopy with Scalloped Gold Trim & Tassels */
+.hero-canopy-wrap {
+  position: relative;
+  width: calc(100% + 36px);
+  margin: 0 -18px;
+  z-index: 4;
+}
+
+.hero-canopy-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 6px 14px rgba(62, 39, 35, 0.25));
+}
+
+/* Vintage Crystal Chandelier + Flickering Candle Glow */
+.hero-chandelier {
+  position: relative;
+  margin-top: -46px;
+  width: 158px;
+  z-index: 5;
+  transform-origin: top center;
+  animation: swaySubtle 7.5s ease-in-out infinite;
+}
+
+.candle-flame {
+  transform-origin: center bottom;
+  animation: candleFlicker 2.2s ease-in-out infinite alternate;
+}
+
+.candle-flame--2 { animation-delay: 0.35s; animation-duration: 1.9s; }
+.candle-flame--3 { animation-delay: 0.7s; animation-duration: 2.5s; }
+.candle-flame--4 { animation-delay: 0.2s; animation-duration: 2.1s; }
+.candle-flame--5 { animation-delay: 0.55s; animation-duration: 2.4s; }
+
+.candle-halo {
+  animation: haloPulse 2.4s ease-in-out infinite alternate;
+}
+
+/* Curved Janur Kuning & Cascading Botanicals */
+.hero-janur {
+  position: absolute;
+  top: 72px;
+  width: 112px;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.hero-janur--left {
+  left: -8px;
+  transform-origin: top left;
+  animation: swayLeft 5.8s ease-in-out infinite;
+}
+
+.hero-janur--right {
+  right: -8px;
+  transform-origin: top right;
+  animation: swayRight 6.2s ease-in-out infinite;
+}
+
+/* Hero Typography */
+.hero-couple-header {
+  position: relative;
+  z-index: 6;
+  text-align: center;
+  margin-top: 4px;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 900ms var(--ease-royal) 450ms, transform 900ms var(--ease-royal) 450ms;
+}
+
+.hero-couple-header.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hero-script {
+  font-size: 32px;
+  line-height: 36px;
+}
+
+.hero-names {
+  font-size: 27px;
+  line-height: 34px;
+  letter-spacing: 0.14em;
+  margin-top: 4px;
+  text-shadow: 0 1px 0 rgba(249, 246, 238, 0.9);
+}
+
+.hero-date-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  color: var(--teak-brown);
+}
+
+.hero-date-pill::before,
+.hero-date-pill::after {
+  content: "";
+  width: 22px;
+  height: 1px;
+  background-color: var(--gold-antique);
+}
+
+/* Joglo Yard Scene + Sparkles & Butterflies */
+.hero-joglo-stage {
+  position: relative;
+  width: 100%;
+  margin: auto 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.joglo-img {
+  width: 100%;
+  max-width: 390px;
+  height: auto;
+  mix-blend-mode: multiply;
+  filter: contrast(1.03);
+  -webkit-mask-image: radial-gradient(ellipse 88% 82% at 50% 50%, #000 68%, transparent 100%);
+  mask-image: radial-gradient(ellipse 88% 82% at 50% 50%, #000 68%, transparent 100%);
+}
+
+/* Golden Sparkles */
+.sparkle-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 5;
+}
+
+.sparkle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #FFF8DC 0%, var(--gold-bright) 50%, transparent 100%);
+  box-shadow: 0 0 8px rgba(214, 184, 114, 0.8);
+  animation: floatSparkle 6.5s ease-in-out infinite;
+}
+
+.sparkle--1 { left: 14%; bottom: 22%; animation-duration: 5.8s; animation-delay: 0s; }
+.sparkle--2 { left: 32%; bottom: 38%; width: 5px; height: 5px; animation-duration: 6.8s; animation-delay: 1.2s; }
+.sparkle--3 { left: 54%; bottom: 28%; width: 7px; height: 7px; animation-duration: 7.4s; animation-delay: 0.6s; }
+.sparkle--4 { left: 74%; bottom: 44%; width: 5px; height: 5px; animation-duration: 6.1s; animation-delay: 2.1s; }
+.sparkle--5 { left: 84%; bottom: 25%; animation-duration: 6.5s; animation-delay: 1.6s; }
+.sparkle--6 { left: 42%; bottom: 52%; width: 4px; height: 4px; animation-duration: 5.5s; animation-delay: 2.8s; }
+
+/* Animated Butterflies */
+.butterfly {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.butterfly--1 {
+  left: 18%;
+  top: 34%;
+  animation: butterflyFlight1 11s ease-in-out infinite;
+}
+
+.butterfly--2 {
+  right: 20%;
+  top: 24%;
+  width: 20px;
+  height: 20px;
+  animation: butterflyFlight2 13s ease-in-out infinite;
+}
+
+.butterfly-wings {
+  transform-origin: center;
+  animation: wingFlap 0.42s ease-in-out infinite alternate;
+}
+
+/* Bottom Foreground Roses, Lilies & Two Gunungan Silhouettes */
+.hero-foreground {
+  position: relative;
+  width: calc(100% + 36px);
+  margin: 0 -18px -20px;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.hero-floral-strip {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform-origin: bottom center;
+  animation: swayBottom 6.6s ease-in-out infinite;
+}
+
+.hero-gunungan-mini {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  width: 96px;
+  height: auto;
+  z-index: 7;
+  filter: drop-shadow(0 3px 6px rgba(62, 39, 35, 0.25));
+}
+
+/* ==========================================================================
+   Shared Royal Sections & Ornate Parchment Cards
+   ========================================================================== */
+
+.royal-section {
+  position: relative;
+  z-index: 2;
+  padding: 46px 20px;
+}
+
+.royal-section--tinted {
+  background: linear-gradient(180deg, rgba(122, 18, 28, 0.06) 0%, rgba(184, 150, 76, 0.07) 100%);
+  border-top: 1px solid rgba(184, 150, 76, 0.3);
+  border-bottom: 1px solid rgba(184, 150, 76, 0.3);
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.section-header__script {
+  font-size: 30px;
+  line-height: 34px;
+}
+
+.section-header__title {
+  font-size: 20px;
+  line-height: 28px;
+  margin-top: 2px;
+}
+
+.gold-ornament-rule {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.gold-ornament-rule__line {
+  width: 48px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-antique), transparent);
+}
+
+/* Parchment Double-Gold Border Card */
+.parchment-card {
+  position: relative;
+  background: linear-gradient(180deg, rgba(249, 246, 238, 0.92), rgba(235, 223, 200, 0.92));
+  border: 1.5px solid var(--gold-antique);
+  border-radius: 16px;
+  padding: 26px 20px;
+  box-shadow:
+    inset 0 0 0 4px var(--parchment-card),
+    inset 0 0 0 5px rgba(184, 150, 76, 0.55),
+    0 14px 32px rgba(62, 39, 35, 0.14);
+}
+
+/* ==========================================================================
+   3. Couple Profile Section (#mempelai)
+   ========================================================================== */
+
+.quote-card {
+  text-align: center;
+  margin-bottom: 34px;
+}
+
+.quote-card__greeting {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--maroon-primary);
+  margin: 0 0 10px;
+}
+
+.quote-card__text {
+  font-size: 13.5px;
+  font-style: italic;
+  color: var(--sepia-ink);
+  margin: 0 0 10px;
+}
+
+.quote-card__cite {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--teak-brown);
+  font-style: normal;
+}
+
+.couple-grid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 26px;
+}
+
+.profile-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* Vintage Oval Gold Frame */
+.oval-gold-frame {
+  position: relative;
+  padding: 7px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #E7CF8D 0%, var(--gold-antique) 48%, #7E6024 100%);
+  box-shadow:
+    0 0 0 3px rgba(249, 246, 238, 0.8),
+    0 0 0 4.5px rgba(184, 150, 76, 0.6),
+    0 14px 28px rgba(62, 39, 35, 0.22);
+}
+
+.oval-gold-frame__mat {
+  width: 172px;
+  height: 220px;
+  border-radius: 50%;
+  padding: 4px;
+  background-color: var(--ivory-white);
+  overflow: hidden;
+}
+
+.oval-gold-frame__img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.profile-name {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--maroon-primary);
+  margin: 16px 0 6px;
+}
+
+.profile-parents {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--sepia-muted);
+  max-width: 270px;
+}
+
+.couple-amp {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  width: 190px;
+}
+
+.couple-amp__line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-antique), transparent);
+}
+
+.couple-amp__symbol {
+  font-family: var(--font-script);
+  font-size: 40px;
+  line-height: 1;
+  color: var(--maroon-primary);
+}
+
+/* ==========================================================================
+   4. Event Schedule & Countdown Section (#acara)
+   ========================================================================== */
+
+.countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0 auto 28px;
+  max-width: 340px;
+}
+
+.countdown-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 4px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, var(--maroon-primary) 0%, var(--maroon-deep) 100%);
+  border: 1.5px solid var(--gold-antique);
+  box-shadow:
+    inset 0 0 0 2px rgba(249, 246, 238, 0.14),
+    0 8px 18px rgba(89, 10, 18, 0.24);
+}
+
+.countdown-badge__num {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #F6E2B3;
+}
+
+.countdown-badge__label {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ivory-white);
+  margin-top: 3px;
+}
+
+.countdown-status {
+  text-align: center;
+  margin: -14px auto 22px;
+  padding: 5px 14px;
+  border-radius: 9999px;
+  display: table;
+  background-color: var(--maroon-primary);
+  color: #F6E2B3;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.event-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Vintage Arch-Shaped Event Cards */
+.event-arch-card {
+  border-radius: 180px 180px 18px 18px;
+  background: linear-gradient(180deg, rgba(249, 246, 238, 0.96) 0%, rgba(235, 223, 200, 0.94) 100%);
+  border: 1.5px solid var(--gold-antique);
+  box-shadow:
+    inset 0 0 0 4px var(--parchment-card),
+    inset 0 0 0 5px rgba(184, 150, 76, 0.52),
+    0 14px 30px rgba(62, 39, 35, 0.14);
+  overflow: hidden;
+  text-align: center;
+}
+
+.event-arch-card__crest {
+  background: linear-gradient(180deg, var(--maroon-deep) 0%, var(--maroon-primary) 100%);
+  padding: 36px 20px 18px;
+  color: var(--ivory-white);
+  border-bottom: 2px solid var(--gold-antique);
+}
+
+.event-arch-card__title {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #F6E2B3;
+  margin: 8px 0 0;
+}
+
+.event-arch-card__body {
+  padding: 20px 22px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.event-arch-card__date {
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--maroon-primary);
+}
+
+.event-arch-card__time {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--teak-brown);
+}
+
+.event-arch-card__venue {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--sepia-ink);
+  max-width: 260px;
+}
+
+.schedule-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+/* ==========================================================================
+   5. Photo Gallery, Wedding Gift & RSVP
+   ========================================================================== */
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.gallery-frame {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  padding: 4px;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #E2C887, var(--gold-antique));
+  border: 1px solid rgba(184, 150, 76, 0.85);
+  box-shadow: 0 8px 20px rgba(62, 39, 35, 0.16);
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.gallery-frame__img {
+  width: 100%;
+  height: 100%;
+  border-radius: 9px;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 360ms var(--ease-royal);
+}
+
+.gallery-frame:hover .gallery-frame__img {
+  transform: scale(1.05);
+}
+
+/* Amplop Digital */
+.gift-intro {
+  text-align: center;
+  font-size: 13.5px;
+  color: var(--sepia-ink);
+  margin-bottom: 18px;
+}
+
+.gift-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.bank-card {
+  background-color: var(--ivory-white);
+  border: 1px solid var(--gold-antique);
+  border-radius: 12px;
+  padding: 16px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  box-shadow: 0 4px 14px rgba(62, 39, 35, 0.08);
+}
+
+.bank-card__badge {
+  padding: 3px 12px;
+  border-radius: 6px;
+  background-color: var(--maroon-primary);
+  color: #F6E2B3;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.bank-card__num {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--maroon-primary);
+  margin: 4px 0 0;
+  user-select: all;
+}
+
+.bank-card__holder {
+  font-size: 12.5px;
+  color: var(--sepia-muted);
+  margin-bottom: 6px;
+}
+
+/* RSVP & Wishes Form */
+.rsvp-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.rsvp-stat {
+  border-radius: 10px;
+  padding: 10px 8px;
+  text-align: center;
+  border: 1px solid rgba(184, 150, 76, 0.5);
+}
+
+.rsvp-stat--hadir {
+  background-color: var(--hadir-bg);
+  color: var(--hadir-ink);
+}
+
+.rsvp-stat--tidak {
+  background-color: var(--tidak-bg);
+  color: var(--tidak-ink);
+}
+
+.rsvp-stat__num {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.rsvp-stat__label {
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.rsvp-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cream-input {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--gold-antique);
+  background-color: var(--ivory-white);
+  color: var(--sepia-ink);
+  font-size: 13.5px;
+  line-height: 1.5;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.cream-input::placeholder {
+  color: #8A7168;
+}
+
+.cream-input:focus {
+  outline: none;
+  border-color: var(--maroon-primary);
+  box-shadow: 0 0 0 3px rgba(184, 150, 76, 0.28);
+}
+
+.wishes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(184, 150, 76, 0.5);
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.wish-item {
+  border-radius: 10px;
+  background-color: var(--ivory-white);
+  border: 1px solid rgba(184, 150, 76, 0.55);
+  padding: 10px 12px;
+}
+
+.wish-item--new {
+  animation: fadeSlideUp 320ms var(--ease-royal) both;
+}
+
+.wish-item__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.wish-item__author {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--maroon-primary);
+}
+
+.wish-item__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.wish-badge {
+  padding: 2px 9px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.wish-badge--hadir {
+  background-color: var(--hadir-bg);
+  color: var(--hadir-ink);
+}
+
+.wish-badge--tidak {
+  background-color: var(--tidak-bg);
+  color: var(--tidak-ink);
+}
+
+.wish-delete {
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  border: 0;
+  background: transparent;
+  color: var(--sepia-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.wish-delete:hover {
+  background-color: var(--tidak-bg);
+  color: var(--tidak-ink);
+}
+
+/* Closing Section */
+.closing-section {
+  padding: 40px 24px calc(130px + env(safe-area-inset-bottom, 0px));
+  text-align: center;
+}
+
+.closing-names {
+  font-size: 26px;
+  letter-spacing: 0.14em;
+  margin-top: 8px;
+}
+
+/* ==========================================================================
+   6. Floating Navigation Bar (5 items) & Bottom-Right Spinning Music Disc
+   ========================================================================== */
+
+.floating-ui {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  margin: 0 auto;
+  width: 100%;
+  max-width: var(--canvas-max-w);
+  padding: 0 12px calc(12px + env(safe-area-inset-bottom, 0px));
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  transition: opacity 420ms var(--ease-royal), transform 420ms var(--ease-royal);
+}
+
+.floating-ui.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(18px);
+  pointer-events: none;
+}
+
+.floating-audio-row {
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.music-disc-btn {
+  pointer-events: auto;
+  position: relative;
+  width: 46px;
+  height: 46px;
+  border-radius: 9999px;
+  border: 2px solid var(--gold-antique);
+  background: radial-gradient(circle at center, var(--maroon-primary) 0%, var(--maroon-deep) 65%, #3D050A 100%);
+  color: #F6E2B3;
+  box-shadow:
+    0 0 0 2px rgba(249, 246, 238, 0.28),
+    0 8px 20px rgba(32, 4, 8, 0.42);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 180ms ease;
+}
+
+.music-disc-btn:active {
+  transform: scale(0.93);
+}
+
+.music-disc-ring {
+  position: absolute;
+  inset: 3px;
+  border-radius: 9999px;
+  border: 1px dashed rgba(214, 184, 114, 0.65);
+  pointer-events: none;
+}
+
+.music-disc-btn.is-playing .music-disc-ring,
+.music-disc-btn.is-playing .music-disc-icon {
+  animation: spinDisc 6s linear infinite;
+}
+
+.floating-nav {
+  pointer-events: auto;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: center;
+  width: 100%;
+  max-width: 396px;
+  padding: 6px;
+  gap: 4px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, rgba(122, 18, 28, 0.96), rgba(89, 10, 18, 0.98));
+  border: 1.5px solid var(--gold-antique);
+  box-shadow: 0 12px 28px rgba(32, 4, 8, 0.44);
+  backdrop-filter: blur(8px);
+}
+
+.dock-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 5px 4px;
+  border-radius: 9999px;
+  color: rgba(249, 246, 238, 0.86);
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.dock-item.is-active {
+  background: linear-gradient(135deg, #D6B872 0%, var(--gold-antique) 100%);
+  color: #2E130F;
+}
+
+.dock-item__icon {
+  width: 15px;
+  height: 15px;
+}
+
+/* ==========================================================================
+   Toast & Lightbox
+   ========================================================================== */
+
+.toast {
+  position: fixed;
+  bottom: calc(134px + env(safe-area-inset-bottom, 0px));
+  left: 50%;
+  transform: translate(-50%, 10px);
+  z-index: 60;
+  max-width: calc(min(100vw - 32px, 370px));
+  padding: 9px 18px;
+  border-radius: 9999px;
+  background-color: var(--maroon-deep);
+  border: 1px solid var(--gold-antique);
+  color: var(--ivory-white);
+  font-size: 12.5px;
+  font-weight: 600;
+  text-align: center;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.3);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms ease, transform 200ms ease;
+}
+
+.toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background-color: rgba(30, 5, 8, 0.92);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.lightbox__close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 40px;
+  height: 40px;
+  border-radius: 9999px;
+  border: 1px solid var(--gold-antique);
+  background-color: var(--maroon-primary);
+  color: var(--ivory-white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.lightbox__stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 410px;
+}
+
+.lightbox__img {
+  max-height: 75vh;
+  max-width: 100%;
+  border-radius: 12px;
+  border: 2px solid var(--gold-antique);
+  object-fit: contain;
+}
+
+.lightbox__nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 38px;
+  height: 38px;
+  border-radius: 9999px;
+  border: 1px solid var(--gold-antique);
+  background-color: rgba(122, 18, 28, 0.85);
+  color: var(--ivory-white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.lightbox__nav--prev { left: 8px; }
+.lightbox__nav--next { right: 8px; }
+
+.lightbox__caption {
+  margin-top: 12px;
+  color: #F6E2B3;
+  font-size: 13px;
+  text-align: center;
+}
+
+/* ==========================================================================
+   Scroll Reveal & Keyframe Animations (60fps GPU-friendly)
+   ========================================================================== */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 550ms var(--ease-royal), transform 550ms var(--ease-royal);
+}
+
+.reveal.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-scale {
+  opacity: 0;
+  transform: translateY(16px) scale(0.96);
+  transition: opacity 550ms var(--ease-royal), transform 550ms var(--ease-royal);
+}
+
+.reveal-scale.is-revealed {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.event-arch-card.reveal-scale:nth-child(2) {
+  transition-delay: 140ms;
+}
+
+.countdown-grid .countdown-badge {
+  transition: transform 280ms var(--ease-royal);
+}
+
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes swayGentle {
+  0%, 100% { transform: rotate(-1.6deg); }
+  50% { transform: rotate(1.8deg); }
+}
+
+@keyframes swayGentleAlt {
+  0%, 100% { transform: rotate(1.8deg); }
+  50% { transform: rotate(-1.6deg); }
+}
+
+@keyframes swayLeft {
+  0%, 100% { transform: rotate(-2.4deg) translateY(0); }
+  50% { transform: rotate(2.2deg) translateY(2px); }
+}
+
+@keyframes swayRight {
+  0%, 100% { transform: rotate(2.4deg) translateY(0); }
+  50% { transform: rotate(-2.2deg) translateY(2px); }
+}
+
+@keyframes swaySubtle {
+  0%, 100% { transform: rotate(-0.9deg); }
+  50% { transform: rotate(0.9deg); }
+}
+
+@keyframes swayBottom {
+  0%, 100% { transform: rotate(-0.8deg) translateY(0); }
+  50% { transform: rotate(0.8deg) translateY(-2px); }
+}
+
+@keyframes swayBottomAlt {
+  0%, 100% { transform: rotate(0.8deg); }
+  50% { transform: rotate(-0.8deg); }
+}
+
+@keyframes candleFlicker {
+  0% { transform: scaleY(0.94) scaleX(0.96); opacity: 0.88; }
+  50% { transform: scaleY(1.06) scaleX(1.04); opacity: 1; }
+  100% { transform: scaleY(0.97) scaleX(0.98); opacity: 0.92; }
+}
+
+@keyframes haloPulse {
+  0% { opacity: 0.38; transform: scale(0.94); }
+  100% { opacity: 0.72; transform: scale(1.08); }
+}
+
+@keyframes floatSparkle {
+  0% { transform: translateY(12px) scale(0.5); opacity: 0; }
+  25% { opacity: 0.95; }
+  75% { opacity: 0.75; }
+  100% { transform: translateY(-64px) scale(1.1); opacity: 0; }
+}
+
+@keyframes wingFlap {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0.32); }
+}
+
+@keyframes butterflyFlight1 {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-6deg); }
+  25% { transform: translate3d(44px, -22px, 0) rotate(8deg); }
+  50% { transform: translate3d(96px, -6px, 0) rotate(12deg); }
+  75% { transform: translate3d(48px, 16px, 0) rotate(-8deg); }
+}
+
+@keyframes butterflyFlight2 {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(8deg); }
+  25% { transform: translate3d(-46px, 18px, 0) rotate(-10deg); }
+  50% { transform: translate3d(-92px, -12px, 0) rotate(-14deg); }
+  75% { transform: translate3d(-38px, -24px, 0) rotate(6deg); }
+}
+
+@keyframes spinDisc {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
